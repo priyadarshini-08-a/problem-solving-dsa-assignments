@@ -5,8 +5,6 @@ This repository folder contains the Day 4 Sprint Simulation artifacts across thr
 ## Full Deliverable Document
 📄 [View Full Report, Jira Screenshots & Burndown Chart (Day 4.pdf)](./Day%204.pdf)
 
-*(Note: Change `Day%204.pdf` above to `Day%204.docx` if you uploaded a Word file instead of a PDF.)*
-
 ---
 
 ## Set 1 – Digital Wallet Application (Mid-Sprint Change)
