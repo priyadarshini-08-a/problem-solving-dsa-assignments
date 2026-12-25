@@ -1,0 +1,6 @@
+# Set 1 – Retail Order Fulfilment
+
+- **Views (`views.sql`)**: `vw_order_summary` hides cost price and supplier columns; `vw_low_stock` lists items below reorder level; `vw_pending_orders_check` uses `WITH CHECK OPTION` so updates cannot move rows out of `PENDING`.
+- **Procedure & Functions (`procedures.sql`)**: `usp_PlaceOrder` checks stock, inserts order/lines, updates stock in one transaction, and returns `@NewOrderId`. `fn_OrderTotalWithTax` (scalar) and `fn_CustomerOrders` (inline TVF) compute read values; unlike the procedure, functions cannot manage transactions or modify tables.
+- **Cursor vs. Set-Based (`cursor.sql`)**: The cursor loops row-by-row over orders `PENDING` > 3 days to insert follow-ups; the `INSERT...SELECT` rewrite does it in one statement with less lock/loop overhead.
+- **MongoDB View (`mongo_view.js`)**: `vw_order_status_counts` groups orders by status on read. Unlike SQL Server views, MongoDB views are always read-only and cannot support `WITH CHECK OPTION` or DML writes.
